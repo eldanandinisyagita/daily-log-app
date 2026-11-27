@@ -45,12 +45,22 @@ function AddActivityModal({ onClose, onAddLog, onAddNote }) {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <h2 className="modal-title">Add Activity</h2>
+      <div
+        className="activity-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="activity-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="activity-modal-title" className="modal-title">Add Activity</h2>
 
         <form onSubmit={handleSubmit}>
-          <div className="modal-field">
-            <select value={type} onChange={(e) => setType(e.target.value)}>
+          <div className="modal-field select-field">
+            <select
+              aria-label="Activity type"
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+            >
               <option value="log">Add log</option>
               <option value="note">Add note</option>
             </select>
