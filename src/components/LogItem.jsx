@@ -65,9 +65,10 @@ function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit,
             </span>
             <button
               type="button"
-              className="more-btn rounded px-1 text-[10px] tracking-wider text-[#081c05]/50 opacity-0 transition-opacity hover:text-[#081c05] focus-visible:opacity-100 group-hover:opacity-100"
+              className="more-btn rounded px-1 text-[10px] tracking-wider text-[#081c05]/40 transition-colors hover:text-[#081c05] focus-visible:text-[#081c05]"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Menu"
+              title="Menu"
             >
               •••
             </button>
