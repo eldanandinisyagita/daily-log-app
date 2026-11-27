@@ -12,16 +12,20 @@ function LogForm({ onAdd, onOpenModal }) {
   }
 
   return (
-    <form className="add-bar" onSubmit={handleSubmit}>
+    <form
+      className="add-bar mt-3 flex items-center gap-2 rounded-full border border-dashed border-sage px-3 py-1.5 focus-within:border-solid"
+      onSubmit={handleSubmit}
+    >
       <input
         type="text"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         placeholder="add task log ..."
+        className="min-w-0 flex-1 bg-transparent py-1 text-xs text-[#081c05] outline-none placeholder:text-muted"
       />
       <button
         type="button"
-        className="add-bar-btn"
+        className="add-bar-btn grid h-7 w-7 shrink-0 place-items-center rounded-full bg-coral text-ivory transition-opacity hover:opacity-80"
         onClick={onOpenModal}
         aria-label="Add activity"
       >

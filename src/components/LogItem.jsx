@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PencilIcon, TrashIcon, PlusIcon } from "./icons";
+import { PencilIcon, TrashIcon, PlusIcon } from "./ui/icons";
 
 function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit, onAddSub }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -33,34 +33,39 @@ function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit,
   }
 
   return (
-    <li className={`log-item ${isSub ? "is-sub" : ""}`}>
-      <div className="log-row">
+    <li className={`log-item space-y-2 ${isSub ? "is-sub ml-4" : ""}`}>
+      <div className="log-row group flex min-h-9 items-center gap-2 rounded-xl bg-[#e8e5d6] px-3 py-2">
         {isEditing ? (
-          <form className="log-edit" onSubmit={handleEditSubmit}>
+          <form className="log-edit flex min-w-0 flex-1 items-center gap-2" onSubmit={handleEditSubmit}>
             <input
-              className="inline-input"
+              className="inline-input min-w-0 flex-1 bg-transparent text-xs outline-none"
               value={editText}
               onChange={(e) => setEditText(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && cancelEdit()}
               autoFocus
             />
-            <button type="submit" className="link-btn">simpan</button>
-            <button type="button" className="link-btn" onClick={cancelEdit}>batal</button>
+            <button type="submit" className="link-btn text-xs text-muted hover:text-[#081c05]">simpan</button>
+            <button type="button" className="link-btn text-xs text-muted hover:text-[#081c05]" onClick={cancelEdit}>batal</button>
           </form>
         ) : (
           <>
-            <span className={`log-text ${log.completed ? "done" : ""}`}>
+            <button
+              type="button"
+              className={`dot order-first h-3 w-3 shrink-0 rounded-full border ${
+                log.completed
+                  ? "dot-done border-coral bg-coral"
+                  : "border-sage bg-transparent"
+              }`}
+              onClick={() => onToggle(log.id)}
+              aria-label={log.completed ? "Tandai belum selesai" : "Tandai selesai"}
+              aria-pressed={log.completed}
+            />
+            <span className={`log-text min-w-0 flex-1 text-xs ${log.completed ? "done text-muted line-through" : ""}`}>
               {log.text}
             </span>
             <button
               type="button"
-              className={`dot ${log.completed ? "dot-done" : ""}`}
-              onClick={() => onToggle(log.id)}
-              aria-label="Tandai selesai"
-            />
-            <button
-              type="button"
-              className="more-btn"
+              className="more-btn rounded px-1 text-[10px] tracking-wider text-[#081c05]/50 opacity-0 transition-opacity hover:text-[#081c05] focus-visible:opacity-100 group-hover:opacity-100"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Menu"
             >
@@ -71,7 +76,7 @@ function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit,
       </div>
 
       {isMenuOpen && !isEditing && (
-        <div className="log-menu">
+        <div className="log-menu flex justify-end gap-1">
           <button
             type="button"
             aria-label="Edit"
@@ -95,9 +100,9 @@ function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit,
       )}
 
       {isAddingSub && (
-        <form className="sub-form" onSubmit={handleSubSubmit}>
+        <form className="sub-form ml-4 flex rounded-xl bg-[#e8e5d6] px-3" onSubmit={handleSubSubmit}>
           <input
-            className="inline-input"
+            className="inline-input min-w-0 flex-1 bg-transparent py-2 text-xs outline-none"
             value={subText}
             onChange={(e) => setSubText(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && cancelSub()}
@@ -108,7 +113,7 @@ function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit,
       )}
 
       {subLogs.length > 0 && (
-        <ul className="sub-list">
+        <ul className="sub-list m-0 grid list-none gap-2 p-0">
           {subLogs.map((sub) => (
             <LogItem
               key={sub.id}

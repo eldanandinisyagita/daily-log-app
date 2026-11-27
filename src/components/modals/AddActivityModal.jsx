@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronIcon, PlusCircleIcon, CheckCircleIcon } from "./icons";
+import { ChevronIcon, PlusCircleIcon, CheckCircleIcon } from "../ui/icons";
 
 function AddActivityModal({ onClose, onAddLog, onAddNote }) {
   const [type, setType] = useState("log");

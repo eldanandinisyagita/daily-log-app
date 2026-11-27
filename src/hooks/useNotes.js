@@ -10,7 +10,7 @@ function useNotes() {
     localStorage.setItem("notes", JSON.stringify(notes));
   }, [notes]);
 
-  function addNote(text, deadline) {
+  function addNote(title, text, deadline) {
     setNotes([...notes, { id: Date.now(), type: "note", title, text, deadline }]);
   }
 

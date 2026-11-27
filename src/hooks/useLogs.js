@@ -14,7 +14,7 @@ function useLogs() {
     localStorage.setItem("logs", JSON.stringify(logs));
   }, [logs]);
 
-  function addLog(text, parentId = null) {
+  function addLog(text, parentId = null, date = getToday()) {
     setLogs([
       ...logs,
       {
@@ -22,7 +22,7 @@ function useLogs() {
         type: "log",
         text,
         completed: false,
-        date: getToday(),
+        date,
         parentId,
       },
     ]);
