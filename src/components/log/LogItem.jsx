@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PencilIcon, TrashIcon, PlusIcon } from "./ui/icons";
+import { PencilIcon, TrashIcon, PlusIcon } from "../ui/icons";
 
 function LogItem({ log, subLogs = [], isSub = false, onToggle, onDelete, onEdit, onAddSub }) {
   const [isEditing, setIsEditing] = useState(false);

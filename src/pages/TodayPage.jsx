@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useApp } from "../context/AppContext";
-import LogForm from "../components/LogForm";
-import LogItem from "../components/LogItem";
+import LogForm from "../components/log/LogForm";
+import LogItem from "../components/log/LogItem";
 import AddActivityModal from "../components/modals/AddActivityModal";
-import DeadlineNotes from "../components/DeadlineNotes";
+import DeadlineNotes from "../components/notes/DeadlineNotes";
 
 function TodayPage() {
   const { mainLogs, getSubLogs, addLog, toggleLog, editLog, deleteLog, addNote } = useApp();

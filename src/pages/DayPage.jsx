@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useApp } from "../context/AppContext";
-import Calendar from "../components/Calendar";
-import LogForm from "../components/LogForm";
-import LogItem from "../components/LogItem";
+import Calendar from "../components/calendar/Calendar";
+import LogForm from "../components/log/LogForm";
+import LogItem from "../components/log/LogItem";
 import AddActivityModal from "../components/modals/AddActivityModal";
 import { toDateKey } from "../utils/date";
 
